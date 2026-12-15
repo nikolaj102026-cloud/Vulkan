@@ -42,5 +42,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: vulkan-android-apks
-          path: android/**/build/outputs/apk/**/*.apk
-
+          path: android/**/*.apk
