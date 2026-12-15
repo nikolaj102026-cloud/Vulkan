@@ -26,13 +26,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK & NDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install NDK and CMake
+      - name: Configure Android NDK
         run: |
-          sdkmanager --install "ndk;26.3.11579264" "cmake;3.22.1" "platforms;android-33" "build-tools;33.0.2"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/26.3.11579264" >> $GITHUB_ENV
+          NDK_PATH=$(ls -d $ANDROID_HOME/ndk/* | tail -n 1)
+          echo "ANDROID_NDK_HOME=$NDK_PATH" >> $GITHUB_ENV
+          echo "Using NDK at: $NDK_PATH"
 
       - name: Build Debug APKs
         run: |
@@ -45,4 +43,3 @@ jobs:
         with:
           name: vulkan-android-apks
           path: android/**/build/outputs/apk/debug/*.apk
-
